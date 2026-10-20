@@ -1,6 +1,6 @@
 // Native input and rendering regressions, using a disposable in-memory map.
 static void RunSelectionSmoke(FuryFrame* f,const wxString& folder){
- auto original=f->doc;int originalLayer=f->layer;f->OpenMap(102);auto& c=*f->canvas;c.Zoom(1);c.Scroll(0,0);f->layer=0;f->mode=0;f->isolateLayer=false;f->visible.fill(true);f->showRegions=f->showExits=false;f->showActors=f->showProps=true;
+ auto original=f->doc;int originalLayer=f->layer;int originalScope=f->selectionScope;f->selectionScope=0;f->OpenMap(102);auto& c=*f->canvas;c.Zoom(1);c.Scroll(0,0);f->layer=0;f->mode=0;f->isolateLayer=false;f->visible.fill(true);f->showRegions=f->showExits=false;f->showActors=f->showProps=true;
  auto actor=f->doc.entities.at(0);actor.x=120;actor.y=100;actor.asset=107;f->doc.entities={actor};actor.x=168;actor.asset=269;f->doc.entities.push_back(actor);f->doc.regions.clear();f->doc.exits.clear();f->doc.props.clear();c.hasRect=false;f->selection=-1;f->selectedObjects.clear();f->Rebuild(false);
  auto mouse=[&](wxEventType type,wxPoint p,bool shift,bool held){wxMouseEvent e(type);e.SetPosition(p);e.SetShiftDown(shift);e.SetLeftDown(held);return e;};
  auto click=[&](wxPoint p){auto a=mouse(wxEVT_LEFT_DOWN,p,true,true);c.Down(a);auto b=mouse(wxEVT_LEFT_UP,p,true,false);c.Up(b);};
@@ -14,6 +14,6 @@ static void RunSelectionSmoke(FuryFrame* f,const wxString& folder){
  FuryFrame::Template* propTemplate=nullptr;int propIndex=-1;for(size_t i=0;i<f->catalog.size();i++)if(f->catalog[i].kind==1){propTemplate=&f->catalog[i];propIndex=int(i);break;}need(propTemplate!=nullptr,"No prop template available.");auto prop=propTemplate->prop;prop.x=240;prop.y=200;f->doc.props.push_back(prop);f->selectedObjects={{1,0}};f->mode=0;auto noTint=render("prop-baseline.png",false);auto tint=render("prop-selection.png",true);need(memcmp(noTint.GetData(),tint.GetData(),640*360*3)!=0,"Selected item was not highlighted.");f->mode=3;f->placement=propIndex;auto propGhost=render("prop-placement-preview.png",false);need(memcmp(noTint.GetData(),propGhost.GetData(),640*360*3)!=0,"Prop palette has no placement ghost.");f->doc.props.clear();f->placement=-1;
 
  f->selectedObjects={{0,0},{0,1}};f->selection=0;f->objectKind=0;c.hasRect=false;f->Delete();need(f->doc.entities.empty()&&f->CurrentSelection().empty(),"Group delete left stale selections.");f->Undo();need(f->doc.entities.size()==2,"Group delete undo failed.");
- f->doc=original;f->layer=originalLayer;f->selection=-1;f->selectedObjects.clear();f->stampLibrary.clear();f->stampBrush=-1;f->mode=0;c.hasRect=false;f->undo.clear();f->redo.clear();f->Rebuild(true);
+ f->doc=original;f->layer=originalLayer;f->selectionScope=originalScope;f->selection=-1;f->selectedObjects.clear();f->stampLibrary.clear();f->stampBrush=-1;f->mode=0;c.hasRect=false;f->undo.clear();f->redo.clear();f->Rebuild(true);
  std::ofstream(std::filesystem::path((folder+"\\native-selection-smoke-result.txt").ToStdWstring()))<<"PASS: native Shift-click add/toggle; Shift-drag area; group drag preserving actor order; multi-layer building copy/paste; undo; repeat tileset placement; visible selection tint; RAW mouse preview; group delete and undo.\n";
 }

@@ -53,6 +53,12 @@ Build output goes to `App/DBZ Map Editor.exe`; intermediate files go to `Build/`
 
 `Run Checks.cmd` builds test programs under `Build/`, generates a separate candidate from the retail backup and Legacy II ROM in `Games/`, and runs the native regressions. It does not overwrite the main game. GUI smoke checks are also available through `App/DBZ Map Editor.exe --smoke <game.gba>`.
 
+## Selection and scenery library
+
+**A** toggles top-only/full-stack selection; **E** shows exits, **Shift+E** collision regions, and **O** blocked paths. Shift-select an area and use **Add exit covering selected area** to make one large exit zone.
+
+The local Tilesets Palette includes 18 ready-made trees, houses, buildings and ground patches. `Create Tilesets.cmd` regenerates them from the local ROM. See [Map tools](Docs/Map-Tools.md).
+
 ## Scene sharing
 
 Use **Copy whole scene** and **Paste scene script** in Cinematic Studio, or open a `.bfscene` file. Matching game resources are required. **Use as NEW GAME opening** is an explicit opt-in; leave it unchecked to preserve the default opening.
