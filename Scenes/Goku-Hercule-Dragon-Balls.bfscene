@@ -1,0 +1,75 @@
+BFCINEMA 1
+game BG3E
+library 1
+title "Goku, Hercule and the Dragon Balls"
+room 85 0
+player 115 112 168 3
+clip Character 1 0 1 1 138 208 168 0 2 0 0 0 0 0
+text ""
+code ""
+endclip
+clip Walk 2 60 60 0 115 160 168 0 -1 0 0 0 0 0
+text ""
+code ""
+endclip
+clip Dialogue 3 180 240 0 115 120 160 0 1 0 57 0 0 0
+text "Hercule! Can you help me find the Dragon Balls?"
+code ""
+endclip
+clip Dialogue 4 420 240 0 115 120 160 0 1 0 76 0 0 0
+text "Of course! The world champion is always ready to help!"
+code ""
+endclip
+clip Dialogue 5 660 240 0 115 120 160 0 1 0 57 0 0 0
+text "Let's ask Dende at Kami's Lookout. He will know where to start."
+code ""
+endclip
+clip Fade 6 900 30 0 115 120 160 0 1 0 0 0 1 0
+text ""
+code ""
+endclip
+clip Room 7 930 1 0 115 312 400 0 1 116 0 0 0 0
+text ""
+code ""
+endclip
+clip Character 8 930 1 1 138 344 400 0 1 0 0 0 0 0
+text ""
+code ""
+endclip
+clip Character 9 930 1 2 77 312 328 0 0 0 0 0 0 1
+text ""
+code ""
+endclip
+clip Walk 10 990 60 0 115 312 368 0 -1 0 0 0 0 0
+text ""
+code ""
+endclip
+clip Walk 11 1080 60 1 115 344 368 0 -1 0 0 0 0 0
+text ""
+code ""
+endclip
+clip Dialogue 12 1200 240 0 115 120 160 0 1 0 25 0 0 0
+text "Welcome, Goku and Hercule. The seven Dragon Balls are scattered across the world."
+code ""
+endclip
+clip Dialogue 13 1440 240 0 115 120 160 0 1 0 57 0 0 0
+text "We want to gather them so we can help everyone. Where should we look?"
+code ""
+endclip
+clip Dialogue 14 1680 240 0 115 120 160 0 1 0 25 0 0 0
+text "Ask Bulma for the Dragon Radar. It will guide you. Bring all seven together, then call Shenron."
+code ""
+endclip
+clip Dialogue 15 1920 240 0 115 120 160 0 1 0 76 0 0 0
+text "You find the Dragon Balls, Goku. I'll prepare my heroic speech!"
+code ""
+endclip
+clip Dialogue 16 2160 240 0 115 120 160 0 1 0 57 0 0 0
+text "Ha ha! Thanks, Hercule. Let's get going!"
+code ""
+endclip
+clip Dialogue 17 2400 240 0 115 120 160 0 1 0 25 0 0 0
+text "Good luck, Goku. We are counting on you."
+code ""
+endclip
+end

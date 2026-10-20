@@ -1,0 +1,1 @@
+Original brush images from Remere Map Editor / RME-Antera, reused under GPL-3.0-or-later, matching the license in the original source. The palette layout follows source/palette_window.cpp, source/palette_brushlist.cpp and source/palette_common.cpp. These controls use Buu's Fury ROM data. No Tibia tile data or game formats are imported.

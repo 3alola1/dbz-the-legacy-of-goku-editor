@@ -1,0 +1,99 @@
+BUU'S FURY + LEGACY OF GOKU II — NATIVE ASSET PACK
+
+Open: Open Map Editor.cmd in the project folder.
+Native program: App\DBZ Map Editor.exe
+Target game: Dragon Ball Z - Buu's Fury (USA).gba
+Original game backup: Dragon Ball Z - Buu's Fury (USA).gba.bak
+Compiled using F:\Tools\RME\vcpkg_installed\x64-windows.
+No browser/HTML runtime.
+
+INSTALLED ASSETS
+- Buu's Fury's 452 map entries remain, plus all 327 Legacy II map entries
+  (336 source room states). The imported map IDs are 452 through 778.
+- Original 297 appearances plus 150 Legacy II sprite/outfit resources.
+  Imported appearance ID = Legacy II sprite ID + 300 (307 through 456).
+  Animation frames and all four directions are converted to the native format.
+- 50 source item definitions represented by 175 item graphic variants.
+  Original item graphics remain; imported graphics have IDs 83 through 257.
+- 1,108 source actor placements: 666 monsters, 245 NPCs and 197 other actors.
+  81 placed world-item objects and 22 level-gate markers are included.
+- All 44 Legacy II music tracks (new IDs 53 through 96) and all 64 sound
+  effects (new IDs 64 through 127) are embedded with their sample resources.
+- Exits, ordinary layers, animated tile strips, static scenery, map masks,
+  and map states are relocated. GBA pointers reference the combined ROM.
+
+USING THE EDITOR
+- Right panel: choose Both games, Buu's Fury maps, or LoG II maps.
+- Left Palette: choose the game library for sprites, NPCs/monsters, and items.
+  RAW terrain follows the room you open. Item variants are listed individually.
+- Shift-drag selects an area. Ctrl+C/Ctrl+V and saved .bftileset files can move
+  buildings between the two games. Version 3 tilesets embed the actual pixels
+  and create additional native tile banks when required. Existing files load.
+- Debugger menu / F6: choose a map, character/outfit, direction and start X/Y,
+  then Run. Choose music from either game or preview its sound effects.
+  Run creates a temporary emulator session and restarts at the chosen room.
+  Arrow keys move; X=A, Z=B, A=L, S=R, Enter=Start, Backspace=Select.
+- Room settings / Ctrl+M: choose a background track from either game.
+- The selection dropdown beside Show All Layers offers all visible layers plus
+  objects, current-layer tiles only, objects only, or current layer plus objects.
+  This applies to Shift-selection, group movement, copy/cut/delete and tilesets.
+- Main Character in Cinematic Studio also lists imported playable outfits.
+  Main Character... sets standing direction and starting X/Y.
+- Control main character starts a real playable preview at the current scene
+  room/player position; Run scene executes the cinematic.
+- Copy whole scene / Paste scene script share an entire montage or an original
+  native event bundle with linked events. Scenes\README.txt explains the format.
+- Dragon Ball quest demo loads the requested Goku/Hercule/Dende scene.
+  The main ROM keeps its ORIGINAL NEW GAME opening. The quest remains optional
+  in Cinematic Studio and Scenes\Goku-Hercule-Dragon-Balls.bfcut.
+- Room titles use stored game strings. Conditional titles list alternatives.
+  Untitled rooms and unidentified appearances are labeled explicitly with IDs;
+  identities that are not known have not been invented.
+- Ctrl+S saves into the opened .gba; the first overwrite keeps a .bak.
+  New maps need an exit or scene transition to reach them in normal gameplay.
+
+PORT LIMITS — THIS IS AN ASSET/ROOM PORT, NOT THE COMPLETE LEGACY II CAMPAIGN
+- Legacy II quest scripts, dialogue, chapter conditions, inventory/quest item
+  effects, puzzles and original boss AI are not converted. Imported monsters
+  use a Buu's Fury enemy template; NPCs use a native standing behavior with an
+  empty interaction. Source story conditions are cleared, so actors can appear
+  together that originally belonged to different chapter states.
+- Goku, Gohan, Trunks and Vegeta outfits use matching Buu's Fury character
+  families. Other imported appearances use Goku's movement/combat as a preview
+  fallback; Piccolo/Hercule-specific abilities are not implemented.
+- Core action slots are explicitly translated: walking, ki shots, melee,
+  transformation and cinematic special poses. Original source groups remain
+  available after slot 23 for manual animation. Missing/unmatched special poses
+  fall back to idle or a related pose; fusion and character-specific abilities
+  are not a complete one-to-one port. Native Super Saiyan energy/reversion rules
+  still apply during gameplay.
+- Imported item variants have a native base definition and a no-op pickup
+  callback. Their Legacy II quest/reward behavior is not reproduced.
+- Two custom cinematic effect layers in source map 176 (combined ID 628) are
+  disabled; its ordinary map layers are converted. Special effects need a
+  separate native implementation. Title/menu/scenery maps are also listed,
+  and were not designed as ordinary walkable rooms.
+- Both games must share Buu's Fury's 256-color BG and OBJ palettes. Imported
+  pixels are mapped to the nearest available opaque color; some colors differ.
+- Rooms keep the source's GBA tile/actor limits. New .bftileset files carry
+  graphics; old v1/v2 files cannot reliably move between the two game banks.
+- This does not connect the imported campaign to the original story. Use the
+  debugger, map exits, or native scene transitions to visit imported rooms.
+
+FORMAT RESEARCH
+Primary reference: https://github.com/Arefu/Legacy
+The implementation validates the layouts against the supplied USA ROMs.
+The friend-supplied buusfury-decomp-master directory was also used to verify
+native string/layout information; no unknown build scripts were executed.
+No source ROM ARM code or script function pointers are copied into Buu's Fury.
+
+SOURCE / REPRODUCIBLE CHECKS
+Source/legacy_import.hpp + Source/import_legacy.cpp implement the converter.
+build.cmd compiles the native editor with the configured vcpkg libraries.
+Run Checks.cmd builds/runs the checks from Tests/ under Build/. It checks
+original-data preservation, animation frames, items, native warps, room states,
+scene sharing, actions/fades and playable scene endings against local Games/.
+It generates separate candidate ROMs under Build/ and does not overwrite Games/.
+
+App/DBZ Map Editor.exe --smoke <merged.gba> checks the source filters,
+selection scope, clip inspector, undo, debugger and live main-character control.
