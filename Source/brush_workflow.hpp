@@ -9,7 +9,7 @@ wxSize MapCanvas::BrushSpacing()const{
 }
 void MapCanvas::PaintBrushPoints(const std::vector<wxPoint>& points){
  if(points.empty())return;
- auto before=frame->doc;std::optional<std::vector<Document>> oldUndo,oldRedo;if(!strokeRecorded){oldUndo=frame->undo;oldRedo=frame->redo;}bool priorRecorded=strokeRecorded;
+ auto before=frame->doc;std::optional<Document> oldest;std::vector<Document> oldRedo;size_t oldUndoSize=frame->undo.size();if(!strokeRecorded){if(oldUndoSize>=24)oldest=frame->undo.front();oldRedo=std::move(frame->redo);}bool priorRecorded=strokeRecorded;
  try{
   if(!strokeRecorded){frame->Checkpoint();strokeRecorded=true;}
   frame->brushBatch=true;frame->batchPalette=frame->batchTiles=false;
@@ -24,11 +24,13 @@ void MapCanvas::PaintBrushPoints(const std::vector<wxPoint>& points){
    }
    need(frame->doc.props.size()<=255&&frame->doc.entities.size()<=255,"This brush area exceeds the room's 255 objects per type. Use a smaller area.");
   }
-  if(frame->mode==4||frame->mode==7||frame->mode==8)frame->game->save(frame->doc);
   frame->brushBatch=false;
-  if(frame->mode==1){int x1=points[0].x,y1=points[0].y,x2=x1,y2=y1;for(auto p:points){x1=std::min(x1,p.x);y1=std::min(y1,p.y);x2=std::max(x2,p.x);y2=std::max(y2,p.y);}frame->PatchTiles(wxRect(wxPoint(x1,y1),wxPoint(x2,y2)).Inflate(16+frame->brushSize*8));}
-  else if(frame->mode==5)Refresh();else frame->Rebuild(frame->batchPalette,frame->batchTiles);
- }catch(...){frame->brushBatch=false;frame->doc=std::move(before);if(oldUndo)frame->undo=std::move(*oldUndo);if(oldRedo)frame->redo=std::move(*oldRedo);strokeRecorded=priorRecorded;frame->Rebuild(false);throw;}
+  palettePending|=frame->batchPalette;
+  bool terrain=frame->mode==1||frame->batchTiles;
+  if(terrain){auto size=BrushSpacing();int x1=points[0].x,y1=points[0].y,x2=x1+size.x,y2=y1+size.y;for(auto p:points){x1=std::min(x1,p.x);y1=std::min(y1,p.y);x2=std::max(x2,p.x+size.x);y2=std::max(y2,p.y+size.y);}frame->PatchTiles(wxRect(wxPoint(x1,y1),wxPoint(x2,y2)).Inflate(frame->mode==1?16+frame->brushSize*8:8));}
+  else Refresh(false);
+
+ }catch(...){frame->brushBatch=false;frame->doc=std::move(before);if(!priorRecorded){if(frame->undo.size()>oldUndoSize||(oldest&&frame->undo.size()==oldUndoSize))frame->undo.pop_back();if(oldest)frame->undo.insert(frame->undo.begin(),std::move(*oldest));frame->redo=std::move(oldRedo);}strokeRecorded=priorRecorded;frame->Rebuild(false);throw;}
 }
 void MapCanvas::BrushStroke(wxPoint p,bool first){
  auto spacing=BrushSpacing();std::vector<wxPoint> points;
@@ -52,7 +54,7 @@ void MapCanvas::RightUp(wxMouseEvent& e){
   else for(int y=y1/8*8;y<=y2;y+=spacing.y)for(int x=x1/8*8;x<=x2;x+=spacing.x)points.push_back({x,y});
   need(points.size()<=65536,"The brush rectangle is too large.");
   if(frame->mode==1||frame->mode==5)frame->brushSize=1;
-  PaintBrushPoints(points);frame->brushSize=oldSize;strokeRecorded=false;paintedCells.clear();hasRect=rawHighlight=false;Refresh();
+  PaintBrushPoints(points);frame->brushSize=oldSize;strokeRecorded=false;paintedCells.clear();hasRect=rawHighlight=false;FinishBrushUI();Refresh();
   frame->Status(wxString::Format("Rectangle filled with %zu brush positions. Ctrl+Z undoes the whole fill.",points.size()));
  }catch(const std::exception& ex){frame->brushSize=oldSize;strokeRecorded=false;paintedCells.clear();frame->Error(ex);}
 }
@@ -71,3 +73,5 @@ void FuryFrame::PickPalette(wxPoint point){
  for(size_t n=0;n<catalog.size();n++)if(pickedKind?catalog[n].kind&&catalog[n].prop.objectId==id:!catalog[n].kind&&catalog[n].actor.asset==id){placement=int(n);break;}
  lastDrawMode=3;mode=0;objectKind=pickedKind;selection=pickedIndex;selectedObjects=std::move(refs);canvas->Refresh();canvas->SetFocus();Status("Object highlighted in its palette. Space restores its placement brush.");
 }
+
+void MapCanvas::FinishBrushUI(){if(!frame->loaded)return;if(palettePending){palettePending=false;frame->Rebuild(true,false);}else{frame->ObjectList();frame->Properties();}Refresh(false);}

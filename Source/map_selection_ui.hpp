@@ -17,5 +17,5 @@ Rect FuryFrame::NewExitFromSelection()const{
  if(canvas->hasRect){auto area=SelectionArea();value.x1=std::clamp(area.x,0,doc.width);value.y1=std::clamp(area.y,0,doc.height);value.x2=std::clamp(area.x+area.w,0,doc.width);value.y2=std::clamp(area.y+area.h,0,doc.height);need(value.x2>value.x1&&value.y2>value.y1,"Select an exit area inside the room.");}return value;
 }
 std::filesystem::path FuryFrame::TilesetFolder()const{
- auto parent=std::filesystem::path(sourcePath.ToStdWstring()).parent_path();auto app=std::filesystem::path(wxStandardPaths::Get().GetExecutablePath().ToStdWstring()).parent_path();if(parent.filename()==L"Games"&&std::filesystem::equivalent(parent.parent_path(),app.parent_path()))return parent.parent_path()/L"Tilesets";return parent/L"Tilesets";
+ auto parent=std::filesystem::path(sourcePath.ToStdWstring()).parent_path();auto app=std::filesystem::path(wxStandardPaths::Get().GetExecutablePath().ToStdWstring()).parent_path();if(parent.filename()==L"Games"&&(std::filesystem::equivalent(parent.parent_path(),app.parent_path())||std::filesystem::exists(parent.parent_path()/L"Tilesets")))return parent.parent_path()/L"Tilesets";return parent/L"Tilesets";
 }
