@@ -18,7 +18,7 @@ inline Bytes install(const ROM& game){
  need(base||(originalTarget(4)==0x080147b9&&originalTarget(0x20)==0x08014ac9),"This game's Options menu already has an incompatible patch.");
  uint32_t fingerprint=2166136261u;auto hash=[&](uint8_t v){fingerprint=(fingerprint^v)*16777619u;};
  for(int n=0;n<game.formCount*24;n++)hash(game.bytes.at(game.formTable+n));
- for(auto& m:game.maps){for(int n=0;n<3;n++)hash(game.bytes.at(m.at+n));for(auto c:m.name)hash(uint8_t(c));for(auto root:m.roots)for(int n=48;n<52;n++)hash(game.bytes.at(root+n));}
+ for(auto& m:game.maps){hash(uint8_t(game.deletedMap(m.id)));for(int n=0;n<3;n++)hash(game.bytes.at(m.at+n));for(auto c:m.name)hash(uint8_t(c));for(auto root:m.roots)for(int n=48;n<52;n++)hash(game.bytes.at(root+n));}
  if(base){auto cfg=get32(out,base+36)-BASE;if(get32(out,cfg+16)==fingerprint)return out;}
  else{
   while(out.size()%4)out.push_back(0);base=uint32_t(out.size());need(uint64_t(base)+sizeof(code)+200000<0x2000000,"No space remains for the in-game debugger.");
@@ -37,8 +37,8 @@ inline Bytes install(const ROM& game){
  auto text=[&](std::string value){Bytes data;size_t glyphs=0;for(unsigned char c:value){if(c<32||c>=127)continue;if(glyphs++==36)break;data.push_back(c);data.push_back(0);}data.push_back(0);data.push_back(0);return append(data);};
  Bytes characters(8);set32(characters,0,text("Character: Keep current"));set16(characters,4,65535);set16(characters,6,65535);std::set<int> seen;
  for(int n=0;n<game.formCount;n++){int asset=get16(game.bytes,game.formTable+n*24+14);if(!seen.insert(asset).second||asset<10||asset>=10+game.spriteCount)continue;int slot=cinema::playableSlot(game,asset);if(slot<0)continue;auto name=game.spriteName(asset);auto prefix=name.find("LoG II | ");if(prefix==0)name="L2 "+name.substr(9);size_t at=characters.size();characters.resize(at+8);set32(characters,at,text("Char: "+name));set16(characters,at+4,slot);set16(characters,at+6,asset);}
- Bytes maps(game.maps.size()*16);for(auto& m:game.maps){auto name=m.name;auto begin=name.find(" | ");if(begin!=std::string::npos){begin=name.find(" | ",begin+3);if(begin!=std::string::npos)name=name.substr(begin+3);}auto end=name.find(" | Room ");if(end!=std::string::npos)name.resize(end);size_t at=m.id*16;set32(maps,at,text(std::to_string(m.id)+" | "+(game.legacyMap(m.id)?"L2 ":"")+name));set16(maps,at+4,m.area|(m.room<<8));set16(maps,at+6,m.roots.size());Bytes positions(m.roots.size()*4);for(size_t n=0;n<m.roots.size();n++)std::copy_n(game.bytes.begin()+m.roots[n]+48,4,positions.begin()+n*4);set32(maps,at+8,append(positions));set32(maps,at+12,m.id);}
- auto cfg=get32(out,base+36)-BASE;set32(out,cfg,append(characters));set32(out,cfg+4,characters.size()/8);set32(out,cfg+8,append(maps));set32(out,cfg+12,game.maps.size());set32(out,cfg+16,fingerprint);set32(out,cfg+24,get32(game.bytes,0x3cc));set32(out,cfg+28,get32(game.bytes,0x2bf0));
+ Bytes maps;for(auto& m:game.maps){if(game.deletedMap(m.id))continue;auto name=m.name;auto begin=name.find(" | ");if(begin!=std::string::npos){begin=name.find(" | ",begin+3);if(begin!=std::string::npos)name=name.substr(begin+3);}auto end=name.find(" | Room ");if(end!=std::string::npos)name.resize(end);size_t at=maps.size();maps.resize(at+16);set32(maps,at,text(std::to_string(m.id)+" | "+(game.legacyMap(m.id)?"L2 ":"")+name));set16(maps,at+4,m.area|(m.room<<8));set16(maps,at+6,m.roots.size());Bytes positions(m.roots.size()*4);for(size_t n=0;n<m.roots.size();n++)std::copy_n(game.bytes.begin()+m.roots[n]+48,4,positions.begin()+n*4);set32(maps,at+8,append(positions));set32(maps,at+12,m.id);}
+ auto cfg=get32(out,base+36)-BASE;set32(out,cfg,append(characters));set32(out,cfg+4,characters.size()/8);set32(out,cfg+8,append(maps));set32(out,cfg+12,maps.size()/16);set32(out,cfg+16,fingerprint);set32(out,cfg+24,get32(game.bytes,0x3cc));set32(out,cfg+28,get32(game.bytes,0x2bf0));
  need(out.size()<=0x2000000,"The game exceeds the GBA's 32 MB ROM limit.");return out;
 }
 }

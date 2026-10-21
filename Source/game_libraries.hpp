@@ -20,15 +20,16 @@ struct Reference{int map=-1,actor=-1;uint32_t sequence=0,condition=0,record=0;st
 struct Line{uint32_t slot=0,descriptor=0;uint16_t next=0;int mode=0,speaker=0;bool end=false,editable=false;std::string text,note;Bytes code;};
 struct Conversation{uint32_t address=0;std::vector<Line> lines;std::vector<Reference> refs;};
 class SourceGame {public:
- Bytes bytes;bool legacy=false;std::vector<Map> maps;std::map<uint32_t,Conversation> dialogues;std::vector<Reference> references;std::array<std::array<uint8_t,4>,256> palette{};
+ Bytes bytes;bool legacy=false;MapMetadata mapMeta;std::vector<Map> maps;std::map<uint32_t,Conversation> dialogues;std::vector<Reference> references;std::array<std::array<uint8_t,4>,256> palette{};
  explicit SourceGame(Bytes b,bool indexDialogues=true):bytes(std::move(b)){
   need(bytes.size()>=8388608&&bytes.size()<=33554432,"Choose a complete unzipped USA game ROM.");auto code=std::string((char*)bytes.data()+0xac,4);legacy=code=="ALFE";need(legacy||code=="BG3E","Only Buu's Fury USA and LoG II USA are supported.");
-  auto pal=legacy?0x1da6c8:0x5652c;for(int i=0;i<256;i++){auto c=get16(bytes,pal+i*2);for(int k=0;k<3;k++)palette[i][k]=uint8_t((((c>>(k*5))&31)*255+15)/31);palette[i][3]=i?255:0;}
+  mapMeta=readMapMetadata(bytes);auto pal=legacy?0x1da6c8:0x5652c;for(int i=0;i<256;i++){auto c=get16(bytes,pal+i*2);for(int k=0;k<3;k++)palette[i][k]=uint8_t((((c>>(k*5))&31)*255+15)/31);palette[i][3]=i?255:0;}
   if(legacy){auto table=pointer(bytes,0xebd8);int count=327;if(get16(bytes,0xe0ac)==0x4800&&get16(bytes,0xe0ae)==0x4770)count=get32(bytes,0xe0b0);need(count>=327&&count<=2048&&table+count*56<=bytes.size(),"Invalid LoG II map directory.");for(int i=0;i<count;i++){auto a=table+i*56;auto roots=pointer(bytes,a+44);auto root=pointer(bytes,roots);maps.push_back({i,bytes[a],bytes[a+1],a,root,mapName(get32(bytes,a+12))});}}
   else{ROM game(bytes);for(auto& m:game.maps)maps.push_back({m.id,m.area,m.room,m.at,m.roots[0],m.name});}
   if(legacy&&indexDialogues)index();
  }
  std::string mapName(uint32_t id)const{return legacyTitle(bytes,id);}
+ bool deletedMap(int id)const{auto e=mapMeta.find(id);return e&&e->deleted;}
  int mapId(int area,int room)const{for(auto& m:maps)if(m.area==area&&m.room==room)return m.id;return -1;}
  bool descriptor(uint32_t v)const{if(v<BASE||uint64_t(v-BASE)+8>bytes.size())return false;auto a=v-BASE;return get16(bytes,a)<4096&&bytes[a+2]<=5;}
  bool sequence(uint32_t a)const{if(!a||a+4>bytes.size())return false;auto v=get32(bytes,a);if(!descriptor(v))return false;auto p=v-BASE;int mode=bytes[p+2];try{if(mode==1)ascii(bytes,p+4,2048);else if(mode==0)script(bytes,p+3,true);else if(mode==2){auto data=story::jc(bytes,p+4,1,4096);need(std::find(data.begin(),data.end(),0)!=data.end(),"Compressed text has no terminator.");}}catch(...){return false;}return true;}

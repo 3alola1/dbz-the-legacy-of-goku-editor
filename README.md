@@ -62,11 +62,14 @@ The local Tilesets Palette includes 113 environment stamps: trees, houses, build
 ## New native tools
 
 - **Inside the game:** Start > Options > Game Debugger. Choose character/outfit, destination, room state, arrival X/Y and facing. A applies, B cancels, L/R pages by ten. Character-only, travel-only and combined actions are available. The original opening is preserved.
+- **Map > Maps Properties** lists every map, with previews, persistent names/categories, native `.bfmap` export/import, recoverable delete/restore and undo/redo inside the selected ROM. See [Maps Properties](Docs/Maps-Properties.md).
 - **File > New map (Ctrl+N)** creates a room from the current layout, with optional actor copies.
 - **Map > RAW tiles from any room** copies terrain pixels from either library into the active room, then selects the imported brush.
 - **Map > Add / Edit level door** controls character and level requirements, with actual artwork and matching gameplay checks.
 - **Flying World Map editor** has new landing places, actual icons, independent decorative icon brushes, free mouse dragging, native icon heights, landing altitude/position markers and pixel/PNG editing. Wheel zooms; middle drag pans. Each game saves independently.
 - **Cinematic Studio > Effect > Add action** opens a looping live preview before adding the chosen native preset.
+
+Dragon Grove is a custom courtyard with a flying-world landmark, landing arrival and a takeoff pad working in every direction. See [Dragon Grove](Docs/Dragon-Grove.md).
 
 See [Studio libraries and flight tools](Docs/Studio-Libraries.md) for controls and format limits.
 

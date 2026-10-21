@@ -33,3 +33,6 @@ __pycache__/
 .vscode/
 organization-manifest.json
 local-verification.json
+
+# Native room packages contain locally supplied game artwork
+*.bfmap
