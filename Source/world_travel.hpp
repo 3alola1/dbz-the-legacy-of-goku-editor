@@ -22,8 +22,8 @@ inline Image flightTerrain(const SourceGame& game){
  Image im(cols*256,rows*256);for(int cy=0;cy<rows;cy++)for(int cx=0;cx<cols;cx++){auto cells=resource(b,pointer(b,layer+8+(cy*cols+cx)*4));need(cells.size()==1024,"Unsupported flying-world chunk encoding.");for(int ty=0;ty<32;ty++)for(int tx=0;tx<32;tx++){int id=cells[ty*32+tx];for(int py=0;py<8;py++)for(int px=0;px<8;px++){int color=id<int(tiles.size())?tiles[id][py*8+px]:0;auto& c=colors[color];auto dest=(size_t(cy*256+ty*8+py)*im.w+cx*256+tx*8+px)*4;std::copy(c.begin(),c.end(),im.rgba.begin()+dest);}}}return im;
 }
 class WorldTravel {public:
- SourceGame& game;int worldMap=0;std::vector<Landing> landings;std::vector<std::string> notes;
- explicit WorldTravel(SourceGame& source):game(source){worldMap=game.legacy?176:19;auto& m=game.maps.at(worldMap);auto a=m.at,ls=pointer(game.bytes,a+16);for(int n=0;n<game.bytes[a+3];n++){
+ const SourceGame& game;int worldMap=0;std::vector<Landing> landings;std::vector<std::string> notes;
+ explicit WorldTravel(const SourceGame& source):game(source){worldMap=game.legacy?176:19;auto& m=game.maps.at(worldMap);auto a=m.at,ls=pointer(game.bytes,a+16);for(int n=0;n<game.bytes[a+3];n++){
   auto slot=ls+n*8,at=pointer(game.bytes,slot+4);auto fn=get32(game.bytes,at);if(fn!=(game.legacy?0x800c2c3:0x8007387))continue;
   try{auto payload=pointer(game.bytes,at+16);auto code=script(game.bytes,payload,game.legacy);std::vector<int32_t> values;size_t begin=0;
    for(size_t p=0;p<code.size();){auto i=instruction(code,p,game.legacy);p=i.end;

@@ -10,7 +10,9 @@ Shift + right-drag fills a rectangle using the current brush, including when sel
 
 Right-click an item or creature and choose **Select object in palette**. This reveals and highlights it, clearing an incompatible source/search filter. **Select RAW tile** and the per-layer submenu reveal the exact terrain ID and scroll to it. Neither context pick resumes drawing until Space.
 
-Saved tilesets now have search. Selecting a stamp keeps the list selection visible. The existing 18 scenery stamps are joined by 258 reusable item brushes and 60 foreground scenery cutouts. Item names come from the game's item records. The two source libraries have separate item/scenery subfolders. Each generated stamp embeds its terrain pixels for use in another compatible room; native 1024 tile/255 actor/255 prop limits are checked before saving.
+Saved tilesets have search and reveal their selected list entry. The active library has 113 environment stamps: 18 original selections, 60 scenery cutouts, 28 ground/street size variants and seven mirrored house/building variants. Generated item-brush packs were removed from the active Tilesets folder. Each stamp embeds terrain pixels for another compatible room; native tile/object limits are checked before saving.
+
+**Map > RAW tiles from any room** opens a searchable room browser with game filters, a room preview and RAW palette. Select a tile or click the preview, then Import and paint. Identical pixels are reused; differing graphics get free native bank slots even when source/destination IDs collide. The source room stays unchanged.
 
 ## Flying World Map
 
@@ -19,7 +21,11 @@ Open **Map > Flying World Map editor**. This is the screen where the character f
 - Buu's Fury: room 019, 19 literal landing variants across its scripted trigger regions.
 - LoG II: original The World / room 176, 13 landing destinations.
 
-Click a marker or choose a route, search for a destination room, then edit entry state and spawn coordinates. Apply changes stages them in that source game's workspace. **Save selected game's ROM** writes only that game. Buu's Fury uses the currently opened ROM; LoG II uses its separate USA source ROM under Games (or one chosen by the user).
+Wheel zooms at the pointer; middle drag pans. Fit world, 1:1 and +/- controls are available. Actual icons are shown: 94 graphic pieces in Buu's Fury and 13 in LoG II. Use the Map icons tab to select/drag one. **Edit icon pixels / PNG** opens a native palette editor with pencil/erase, zoom, undo/redo and PNG import/export. Imported PNGs keep their dimensions and use the game's palette. Shared graphics are copied before editing, preserving other icons.
+
+**Add new landing place** creates an independent travel trigger in free world space. Shift+left-drag supplies its rectangle. Choose destination/state and arrival coordinates; optionally copy an icon. New landings are always available; original conditions remain on existing routes. Ctrl+Z/Y undoes/redoes world edits.
+
+Click a landing or choose a route, search for a room, then edit entry state, spawn coordinates and the world rectangle. Apply changes stages them in that source game's workspace. **Save selected game's ROM** writes only that game. Buu's Fury uses the currently opened ROM; LoG II uses its separate USA source ROM under Games (or one chosen by the user).
 
 Original trigger conditions and script branches are preserved. Each conditional destination is listed separately with its original script label. Simple Buu's Fury landing camera and movement commands follow the spawn displacement; shared choreography in conditional branches remains original. Spawn coordinates are before the native landing movement. Story callbacks that do not contain a literal room command remain under the story/script editors, rather than being replaced with a guessed destination.
 
@@ -43,6 +49,20 @@ Music search matches source game, numeric ID and actual room names that use a tr
 
 ## Validation
 
-The check suite includes separate-game dialogue isolation, all portrait assets, formatted text, every literal landing branch saved/reopened independently, and condition preservation. A modified Buu's Fury landing also executes in mGBA and finishes at its translated landing position. Native GUI smoke checks cover the new windows, search, applying dialogue/destination edits without writing before Save, continuous painting, rectangle fill, undo and palette reveal. Every new item/scenery stamp was placed in a different room and saved/reopened.
+The check suite includes separate-game dialogue isolation, all portrait assets, formatted text, every literal landing branch saved/reopened independently, and condition preservation. A modified Buu's Fury landing also executes in mGBA and finishes at its translated landing position. Native GUI smoke checks cover the new windows, search, applying dialogue/destination edits without writing before Save, continuous painting, rectangle fill, undo and palette reveal. All 113 environment stamps pass cross-room placement and save/reopen. Both games pass isolated icon edits and new landing save/reopen; a new Buu's Fury landing executes in mGBA. RAW tests cover both libraries. Native door tests verify an unmet requirement stays blocked and a met requirement opens the collision mask. All five effect presets run in mGBA. Previews leave source ROMs unchanged.
 
 Format research reference: [Arefu/Legacy](https://github.com/Arefu/Legacy/tree/75476e430b80675bd05b33edb9e09229e31001ff). Runtime data and generated graphic assets stay local and are excluded from the source repository.
+
+## Level doors and effect previews
+
+**Map > Add / Edit level door**, also on the context menu, links the native scene-518 character/level check with its visible marker and artwork. Editing updates both records. New doors include closed-door artwork, markers, interactions and blocking/unblocking scripts. Imported scenery rooms use Buu's Fury's runtime; original LoG II quest logic is not ported.
+
+Adding an Effect action in Cinematic Studio opens a native live mGBA preview on the chosen actor in the current room. Choose preset 0-4, replay, then Add. Cancel adds nothing. The preview loops using an in-memory ROM, never changes the opening or writes a ROM, and stops the previous live preview while using the core.
+
+## In-game Options debugger
+
+The local Buu's Fury ROM includes **Start > Options > Game Debugger**. The ARM7TDMI patch uses the game's font and menu renderer. Choose character/outfit and/or room, entry state, arrival X/Y and facing. Up/down selects a row, left/right changes it, L/R pages by ten, A applies and B returns to Options. Travel queues a native script after the pause menu closes. Imported playable forms and maps are included; original story flags still apply.
+
+**Debugger > Install / update in-game Options debugger** stages the patch for another supported USA ROM; Ctrl+S saves normally. Saving refreshes an installed debugger's character/map list after New map or other edits. The prior local ROM is in `Games/backup/Before-in-game-debugger.gba`; its original opening pointer is preserved.
+
+Assembly: `Source/ingame_debugger.s`. Generated bytes are committed in `Source/ingame_debugger_code.hpp`; normal C++ builds require no assembler/Python. To regenerate the ARM bytes, install keystone-engine and run `Tools/build_ingame_debugger.py`. `Tools/install_ingame_debugger.cpp` provides a native installer with backup, staged verification and atomic replacement.

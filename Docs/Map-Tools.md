@@ -46,4 +46,8 @@ Click a stamp, then click the map to place copies. Right-click pauses placement;
 
 ## Expanded studios and brush controls
 
-See [Studio-Libraries.md](Studio-Libraries.md) for held-click painting, Shift+right-drag fill, palette reveal, 318 additional tilesets, both flying-world editors, separate LoG II conversations, NPC story links and complete portrait search.
+See [Studio-Libraries.md](Studio-Libraries.md) for held-click painting, Shift+right-drag fill, palette reveal, 113 environment tilesets, both flying-world editors, separate LoG II conversations, NPC story links and complete portrait search.
+
+## Cross-room graphics and level doors
+
+**Map > RAW tiles from any room** imports terrain from either library as a brush with actual pixels. **Map > Add / Edit level door** shows artwork and controls character/level requirements. New doors include native collision and opening behavior.

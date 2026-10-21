@@ -1,4 +1,4 @@
-# DBZ The Legacy Of Goku — Map & Cinematic Editor
+# DBZ The Legacy Of Goku â€” Map & Cinematic Editor
 
 Native Windows C++17 / wxWidgets editor for **Dragon Ball Z: Buu's Fury (USA)**, with imported Legacy of Goku II asset libraries. Opens and saves the Buu's Fury `.gba` directly. The runtime uses native controls and an mGBA libretro core for live previews.
 
@@ -57,7 +57,18 @@ Build output goes to `App/DBZ Map Editor.exe`; intermediate files go to `Build/`
 
 **A** toggles top-only/full-stack selection; **E** shows exits, **Shift+E** collision regions, and **O** blocked paths. Shift-select an area and use **Add exit covering selected area** to make one large exit zone.
 
-The local Tilesets Palette includes 18 ready-made trees, houses, buildings and ground patches. `Create Tilesets.cmd` regenerates them from the local ROM. See [Map tools](Docs/Map-Tools.md).
+The local Tilesets Palette includes 113 environment stamps: trees, houses, buildings, streets and ground patches. Generated item-brush packs have been removed from the active palette. `Create Tilesets.cmd` regenerates them from the local ROM. See [Map tools](Docs/Map-Tools.md).
+
+## New native tools
+
+- **Inside the game:** Start > Options > Game Debugger. Choose character/outfit, destination, room state, arrival X/Y and facing. A applies, B cancels, L/R pages by ten. Character-only, travel-only and combined actions are available. The original opening is preserved.
+- **File > New map (Ctrl+N)** creates a room from the current layout, with optional actor copies.
+- **Map > RAW tiles from any room** copies terrain pixels from either library into the active room, then selects the imported brush.
+- **Map > Add / Edit level door** controls character and level requirements, with actual artwork and matching gameplay checks.
+- **Flying World Map editor** has new landing places, actual icons, icon movement and pixel/PNG editing. Wheel zooms; middle drag pans. Each game saves independently.
+- **Cinematic Studio > Effect > Add action** opens a looping live preview before adding the chosen native preset.
+
+See [Studio libraries and flight tools](Docs/Studio-Libraries.md) for controls and format limits.
 
 ## Scene sharing
 
