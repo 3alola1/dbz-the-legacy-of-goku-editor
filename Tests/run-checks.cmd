@@ -17,13 +17,13 @@ cl /nologo /EHsc /std:c++17 /MD /O2 /utf-8 /DNOMINMAX /I"..\Source" "..\Source\i
 if errorlevel 1 exit /b 1
 import_legacy.exe "%FURY_ORIGINAL_ROM%" "..\Games\Dragon Ball Z - The Legacy of Goku II (USA).gba" legacy-candidate.gba
 if errorlevel 1 exit /b 1
-for %%T in (test_ingame_debugger test_world_tools test_level_doors test_raw_import test_stamp_import test_effect_preview test_world_travel_runtime test_game_libraries test_extra_tilesets test_item_rendering test_legacy test_legacy_actions test_legacy_exits test_legacy_variants test_scene_share test_actions test_top_selection test_area_exit) do (
+for %%T in (test_ingame_debugger test_world_tools test_world_activation test_level_doors test_raw_import test_stamp_import test_tile_stream test_effect_preview test_world_travel_runtime test_game_libraries test_extra_tilesets test_item_rendering test_legacy test_legacy_actions test_legacy_exits test_legacy_variants test_scene_share test_actions test_top_selection test_area_exit) do (
  cl /nologo /EHsc /std:c++17 /MD /O2 /utf-8 /DNOMINMAX /I"..\Source" "..\Tests\%%T.cpp" /Fo"%%T.obj" /Fe:"%%T.exe" /link winmm.lib
  if errorlevel 1 exit /b 1
 )
 test_game_libraries.exe legacy-candidate.gba "..\Games\Dragon Ball Z - The Legacy of Goku II (USA).gba"
 if errorlevel 1 exit /b 1
-for %%T in (test_ingame_debugger test_world_tools test_level_doors test_raw_import test_stamp_import test_effect_preview) do (
+for %%T in (test_ingame_debugger test_world_tools test_world_activation test_level_doors test_raw_import test_stamp_import test_tile_stream test_effect_preview) do (
  %%T.exe
  if errorlevel 1 exit /b 1
 )
