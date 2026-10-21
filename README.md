@@ -65,7 +65,7 @@ The local Tilesets Palette includes 113 environment stamps: trees, houses, build
 - **File > New map (Ctrl+N)** creates a room from the current layout, with optional actor copies.
 - **Map > RAW tiles from any room** copies terrain pixels from either library into the active room, then selects the imported brush.
 - **Map > Add / Edit level door** controls character and level requirements, with actual artwork and matching gameplay checks.
-- **Flying World Map editor** has new landing places, actual icons, icon movement and pixel/PNG editing. Wheel zooms; middle drag pans. Each game saves independently.
+- **Flying World Map editor** has new landing places, actual icons, independent decorative icon brushes, free mouse dragging, native icon heights, landing altitude/position markers and pixel/PNG editing. Wheel zooms; middle drag pans. Each game saves independently.
 - **Cinematic Studio > Effect > Add action** opens a looping live preview before adding the chosen native preset.
 
 See [Studio libraries and flight tools](Docs/Studio-Libraries.md) for controls and format limits.
