@@ -43,3 +43,7 @@ There are 18 catalog stamps plus any personal tilesets. Object cutouts omit grou
 Click a stamp, then click the map to place copies. Right-click pauses placement; Space restores the brush. Compatible destination layers and available GBA tile-palette space are required.
 
 `Create Tilesets.cmd` rebuilds the catalog from the local game and writes `.bftileset` and BMP previews under `Tilesets/`. Animated terrain is captured as its preview frame. Catalog image data stays local and is excluded from GitHub; the generation source is versioned.
+
+## Expanded studios and brush controls
+
+See [Studio-Libraries.md](Studio-Libraries.md) for held-click painting, Shift+right-drag fill, palette reveal, 318 additional tilesets, both flying-world editors, separate LoG II conversations, NPC story links and complete portrait search.
